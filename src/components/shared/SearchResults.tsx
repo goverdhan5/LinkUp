@@ -1,10 +1,9 @@
 import { Models } from 'appwrite';
-import React from 'react'
 import Loader from '../ui/Loader';
 import GridPostList from './GridPostList';
 type SearchResultProps = {
     isSearchFetching: boolean;
-    searchedPosts: Models.Document[];
+    searchedPosts?: Models.DocumentList<Models.Document>;
 }
 const SearchResults = ({isSearchFetching,searchedPosts}: SearchResultProps) => {
     if(isSearchFetching) return <Loader/>

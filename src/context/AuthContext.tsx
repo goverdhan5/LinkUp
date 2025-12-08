@@ -17,7 +17,7 @@ const INITIAL_STATE ={
     isLoading: false,
     isAuthenticated: false,
     setUser : () => {},
-    setIsAuthenticated: () => {},
+    setIsAuthenticated: () => { },
     checkAuthUser: async () => false as boolean,
 }
 
@@ -60,6 +60,7 @@ export default function AuthProvider ({children}: {children: React.ReactNode})  
             return false;
         } catch (error) {
             console.log(error)
+            return false;
         } 
         finally{
             setIsLoading(false)

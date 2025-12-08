@@ -18,13 +18,11 @@ import Loader from "@/components/ui/Loader"
 import { Link } from "react-router-dom"
 import { useCreateUserAccount, useSignInAccount } from "@/lib/react-query/queriesAndMutations"
 import { useUserContext } from "@/context/AuthContext"
-const formSchema = z.object({
-  username: z.string().min(2).max(50),
-})
+
 
 const SignupForm = () => {
   const { toast } = useToast()
-  const {checkAuthUser, isLoading: isUserLoading} = useUserContext()
+  const {checkAuthUser} = useUserContext()
     const navigate = useNavigate()
 
     
@@ -39,7 +37,7 @@ const SignupForm = () => {
       });
 
       const {mutateAsync: createUserAccount, isPending: isCreatingUser} = useCreateUserAccount();
-      const {mutateAsync: signInAccount, isPending: isSigningInUser } = useSignInAccount()
+      const {mutateAsync: signInAccount } = useSignInAccount()
      
       // 2. Define a submit handler.
       const handleSignup  = async (user: z.infer<typeof SignupValidation>) => {

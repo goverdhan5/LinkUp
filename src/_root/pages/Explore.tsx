@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input'
 import Loader from '@/components/ui/Loader'
 import useDebounce from '@/hooks/useDebounce'
 import { useGetPosts, useSearchPosts } from '@/lib/react-query/queriesAndMutations'
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useInView } from 'react-intersection-observer'
 const Explore = () => {
   const {ref, inView} = useInView()
