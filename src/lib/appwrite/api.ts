@@ -85,7 +85,7 @@ export async function getCurrentUser() {
             [Query.equal("accountId", currentAccount.$id)]
         );
 
-        if (!currentUser) throw new Error(); // Fix: throw new Error()
+        if (!currentUser || currentUser.documents.length === 0) throw new Error(); // Fix: throw new Error()
 
         return currentUser.documents[0];
     } catch (error) {
@@ -156,13 +156,9 @@ export async function uploadFile(file: File) {
 
 export function getFilePreview(fileId: string) {
     try {
-        const fileUrl = storage.getFilePreview(
+        const fileUrl = storage.getFileView(
             appwriteConfig.storageId,
             fileId,
-            2000,
-            2000,
-            ImageGravity.Top, // 3. Fix: Use ImageGravity.Top instead of "top"
-            100
         );
 
         if (!fileUrl) throw new Error(); // Fix: throw new Error()

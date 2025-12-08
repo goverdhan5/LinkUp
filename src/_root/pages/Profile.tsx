@@ -1,9 +1,7 @@
-import React from "react";
 import { Route, Routes, Link, Outlet, useParams, useLocation } from "react-router-dom";
 import { LikedPosts } from "@/_root/pages";
 import { useUserContext } from "@/context/AuthContext";
 import { useGetUserById } from "@/lib/react-query/queriesAndMutations";
-import { Button } from "@/components/ui/button";
 import { Loader } from "lucide-react";
 import GridPostList from "@/components/shared/GridPostList";
 import FollowButton from "@/components/ui/FollowButton";
