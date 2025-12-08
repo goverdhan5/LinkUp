@@ -1,5 +1,5 @@
 import { INewPost, INewUser, IUpdatePost, IUpdateUser } from "@/types";
-import { ID, Query, ImageGravity } from "appwrite"; // 1. Import ImageGravity
+import { ID, Query } from "appwrite"; // 1. Import ImageGravity
 import { account, appwriteConfig, avatars, databases, storage } from './config';
 
 export async function createUserAccount(user: INewUser) {
